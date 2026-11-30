@@ -11,8 +11,9 @@ import {
   ExternalLink 
 } from 'lucide-react';
 import { Business } from '@/lib/types';
-import { checkBusinessOpenStatus, getBusinessTimezone, truncateText } from '@/lib/utils';
+import { checkBusinessOpenStatus, getBusinessLogoUrl, getBusinessTimezone, truncateText } from '@/lib/utils';
 import { CategoryIcon } from '../ui/CategoryIcon';
+import { BusinessLogo } from './BusinessLogo';
 import CountryFlag from '../ui/CountryFlag';
 
 interface BusinessCardProps {
@@ -38,7 +39,17 @@ export const BusinessCard: React.FC<BusinessCardProps> = ({ business, priorityIm
           />
         ) : (
           <div className="w-full h-full bg-gradient-to-tr from-slate-100 to-emerald-50/50 flex items-center justify-center text-slate-300">
-            <CategoryIcon name={business.category?.icon || 'Building2'} className="w-12 h-12" />
+            {getBusinessLogoUrl(business) ? (
+              <div className="w-20 h-20 rounded-2xl bg-white shadow-md flex items-center justify-center p-2.5">
+                <BusinessLogo
+                  business={business}
+                  iconName={business.category?.icon || 'Building2'}
+                  iconClassName="w-12 h-12"
+                />
+              </div>
+            ) : (
+              <CategoryIcon name={business.category?.icon || 'Building2'} className="w-12 h-12" />
+            )}
           </div>
         )}
 

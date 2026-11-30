@@ -144,3 +144,25 @@ export function truncateText(text: string, maxLength: number): string {
   if (text.length <= maxLength) return text;
   return text.substring(0, maxLength) + '...';
 }
+
+/**
+ * The business's own logo, from its official website domain via Google's
+ * favicon service (128px PNG). Returns null when the listing has no website,
+ * so the caller keeps the category-icon placeholder. Nothing is invented:
+ * the image is the domain's own published favicon/logo. Pure function —
+ * safe to call from server components.
+ */
+export function getBusinessLogoUrl(business: { website?: string }): string | null {
+  const site = (business.website || '').trim();
+  if (!site) return null;
+  try {
+    const host = new URL(site.startsWith('http') ? site : `https://${site}`).hostname.replace(
+      /^www\./,
+      '',
+    );
+    if (!host || !host.includes('.')) return null;
+    return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128`;
+  } catch {
+    return null;
+  }
+}

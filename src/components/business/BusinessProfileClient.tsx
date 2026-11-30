@@ -21,10 +21,11 @@ import {
   BadgeCheck
 } from 'lucide-react';
 import { Business, Review } from '@/lib/types';
-import { checkBusinessOpenStatus, formatTime, formatDate, getBusinessTimezone, getNowInTimezone } from '@/lib/utils';
+import { checkBusinessOpenStatus, formatTime, formatDate, getBusinessLogoUrl, getBusinessTimezone, getNowInTimezone } from '@/lib/utils';
 import { ReviewModal } from './ReviewModal';
 import { ReportModal } from './ReportModal';
 import { ClaimModal } from './ClaimModal';
+import { BusinessLogo } from './BusinessLogo';
 import { CategoryIcon } from '../ui/CategoryIcon';
 import CountryFlag from '../ui/CountryFlag';
 
@@ -72,7 +73,17 @@ export const BusinessProfileClient: React.FC<BusinessProfileClientProps> = ({
             />
           ) : (
             <div className="w-full h-full bg-gradient-to-tr from-[#065F46] to-[#10B981] flex items-center justify-center text-white/30">
-              <CategoryIcon name={business.category?.icon || 'Building2'} className="w-20 h-20" />
+              {getBusinessLogoUrl(business) ? (
+                <div className="w-28 h-28 rounded-3xl bg-white shadow-lg flex items-center justify-center p-3">
+                  <BusinessLogo
+                    business={business}
+                    iconName={business.category?.icon || 'Building2'}
+                    iconClassName="w-20 h-20"
+                  />
+                </div>
+              ) : (
+                <CategoryIcon name={business.category?.icon || 'Building2'} className="w-20 h-20" />
+              )}
             </div>
           )}
 
