@@ -29,7 +29,7 @@ export const Footer: React.FC = () => {
               </div>
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#10B981]" />
-                <span>Strict editorial verification and spam moderation</span>
+                <span>Listings checked before publishing</span>
               </div>
             </div>
           </div>

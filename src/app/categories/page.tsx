@@ -9,6 +9,7 @@ import { ArrowRight, Layers } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'All Business Categories & Industry Sectors',
   description: 'Browse commercial directories by sector: IT, healthcare, banking, legal, construction, restaurants, and professional services across Pakistan, USA, and UK.',
+  alternates: { canonical: 'https://www.globalbizzhub.com/categories' },
 };
 
 export const revalidate = 60;
@@ -36,7 +37,7 @@ export default async function CategoriesOverviewPage() {
             Explore All Business Categories
           </h1>
           <p className="text-sm text-slate-600 max-w-2xl leading-relaxed">
-            Discover verified companies, certified clinics, law chambers, and industrial manufacturers organized across {categories.length} industry sectors.
+            Discover companies, clinics, law chambers, and industrial manufacturers organized across {categories.length} industry sectors.
           </p>
         </div>
 

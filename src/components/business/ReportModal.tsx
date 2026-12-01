@@ -81,7 +81,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({
             </div>
             <h3 className="text-lg font-bold text-slate-900">Report Received</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Our moderation team will review your report for <strong>{businessName}</strong> and take appropriate editorial action.
+              Our team will review your report for <strong>{businessName}</strong> and take appropriate action.
             </p>
           </div>
         ) : (

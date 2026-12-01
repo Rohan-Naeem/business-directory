@@ -15,16 +15,20 @@ interface CountryExplorerProps {
 export const CountryExplorer: React.FC<CountryExplorerProps> = ({ countries, regions, cities }) => {
   const [activeCountrySlug, setActiveCountrySlug] = useState('pakistan');
 
-  const activeCountry = countries.find(c => c.slug === activeCountrySlug) || countries[0];
+  // Day 11: inactive countries/cities are hidden (is_active undefined = active).
+  const visibleCountries = countries.filter(c => c.is_active !== false);
+  const activeCountry = visibleCountries.find(c => c.slug === activeCountrySlug) || visibleCountries[0];
   const countryRegions = regions.filter(r => r.country_id === activeCountry.id);
   const countryCities = cities.filter(c => c.country_id === activeCountry.id);
-  const popularCities = countryCities.filter(c => c.is_popular);
+  // Populated = cities with at least one real listing (Day 4) and active (Day 11)
+  const populatedCities = countryCities.filter(c => (c.business_count ?? 0) > 0 && c.is_active !== false);
+  const popularCities = countryCities.filter(c => c.is_popular && c.is_active !== false);
 
   return (
     <div id="directories" className="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 sm:p-8">
       {/* Country Selector Tabs */}
       <div className="flex flex-wrap items-center gap-3 border-b border-slate-100 pb-6 mb-8">
-        {countries.map((cnt) => {
+        {visibleCountries.map((cnt) => {
           const isActive = cnt.slug === activeCountrySlug;
           return (
             <button
@@ -60,7 +64,7 @@ export const CountryExplorer: React.FC<CountryExplorerProps> = ({ countries, reg
               <span>{activeCountry.name} Directory</span>
             </div>
             <p className="text-sm text-slate-600 leading-relaxed mb-6">
-              Explore verified commercial listings, authorized agencies, hospitals, and local enterprises throughout {activeCountry.name}.
+              Explore commercial listings, agencies, hospitals, and local enterprises throughout {activeCountry.name}.
             </p>
 
             <div className="space-y-2 text-xs font-medium text-slate-600">
@@ -70,11 +74,11 @@ export const CountryExplorer: React.FC<CountryExplorerProps> = ({ countries, reg
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#10B981]" />
-                <span>{countryCities.length} Major Populated Cities</span>
+                <span>{populatedCities.length} Cities with Listings</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#10B981]" />
-                <span>Verified phone numbers & office addresses</span>
+                <span>Contact details & addresses where available</span>
               </div>
             </div>
           </div>
@@ -132,15 +136,17 @@ export const CountryExplorer: React.FC<CountryExplorerProps> = ({ countries, reg
                 Browse by Region / Province:
               </span>
               <div className="flex flex-wrap gap-2">
-                {countryRegions.map((reg) => (
-                  <Link
-                    key={reg.id}
-                    href={`/${activeCountry.slug}`}
-                    className="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors"
-                  >
-                    {reg.name}
-                  </Link>
-                ))}
+                {countryRegions
+                  .filter((reg) => cities.some((c) => c.region_id === reg.id))
+                  .map((reg) => (
+                    <Link
+                      key={reg.id}
+                      href={`/${activeCountry.slug}/${reg.slug}`}
+                      className="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-100 hover:text-emerald-900 text-slate-700 font-medium transition-colors"
+                    >
+                      {reg.name}
+                    </Link>
+                  ))}
               </div>
             </div>
           </div>

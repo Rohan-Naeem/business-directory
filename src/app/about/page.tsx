@@ -4,8 +4,9 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { ShieldCheck, Globe2, Building2, Users, CheckCircle2 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'About Global Bizz Hub - Our Mission & Verification Standards',
-  description: 'Learn about the mission, geographic scope, and strict editorial verification policies behind the Global Bizz Hub multi-country directory.',
+  title: 'About Global Bizz Hub - Our Mission & How Listings Are Checked',
+  description: 'Learn about the mission, geographic scope, and listing checks behind the Global Bizz Hub multi-country directory.',
+  alternates: { canonical: 'https://www.globalbizzhub.com/about' },
 };
 
 export default function AboutPage() {
@@ -26,7 +27,7 @@ export default function AboutPage() {
 
           <div className="prose prose-slate text-sm text-slate-600 leading-relaxed space-y-4">
             <p>
-              Global Bizz Hub is an authoritative, multi-country business discovery platform created to provide honest, structured, and verified commercial listings across <strong>Pakistan</strong>, the <strong>United States</strong>, and the <strong>United Kingdom</strong>.
+              Global Bizz Hub is a multi-country business discovery platform with honest, structured listings across <strong>Pakistan</strong>, the <strong>United States</strong>, and the <strong>United Kingdom</strong>.
             </p>
 
             <h2 className="text-xl font-bold text-[#172B45] pt-4">
@@ -40,7 +41,7 @@ export default function AboutPage() {
                   <span>No Fabricated Data</span>
                 </div>
                 <p className="text-xs text-slate-500">
-                  Every business profile lists authentic phone numbers, real operational schedules, and verified addresses. We reject fake listings.
+                  Business profiles show the phone numbers, hours, and addresses the business provided, where available.
                 </p>
               </div>
 
@@ -50,21 +51,21 @@ export default function AboutPage() {
                   <span>Geographic Integrity</span>
                 </div>
                 <p className="text-xs text-slate-500">
-                  Organized by verified administrative divisions, provinces, and populated places rather than arbitrary text tags.
+                  Organized by administrative divisions, provinces, and populated places rather than arbitrary text tags.
                 </p>
               </div>
             </div>
 
             <h2 className="text-xl font-bold text-[#172B45] pt-4">
-              Editorial Verification Process
+              How Listings Are Checked
             </h2>
             <p>
-              When a company submits a new profile through our submission system, it enters our administrative review queue. Our moderators inspect:
+              When a company submits a new profile through our submission system, it enters our review queue. Before publishing, we check:
             </p>
             <ul className="list-disc pl-5 space-y-1 text-xs">
-              <li>Direct telephone reachability and working business hours</li>
-              <li>Official corporate website or active commercial social presence</li>
-              <li>Physical street address corroboration within the stated municipality</li>
+              <li>That the submitted details are complete and plausible</li>
+              <li>That the business is not already listed in the same city</li>
+              <li>That the submission is not spam or misleading</li>
             </ul>
 
             <h2 className="text-xl font-bold text-[#172B45] pt-4">

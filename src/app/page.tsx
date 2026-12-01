@@ -27,6 +27,16 @@ export const metadata: Metadata = {
   title: 'Global Bizz Hub | Free Business Directory for Pakistan, USA & UK',
   description:
     'Global Bizz Hub — the global business directory and online directory for Pakistan, USA and UK. Find local businesses by city and category, compare listings, and list your business free.',
+  alternates: {
+    canonical: 'https://www.globalbizzhub.com',
+    // Day 7: the three country pages are this site's regional variants.
+    languages: {
+      'x-default': 'https://www.globalbizzhub.com',
+      'en-PK': 'https://www.globalbizzhub.com/pakistan',
+      'en-US': 'https://www.globalbizzhub.com/usa',
+      'en-GB': 'https://www.globalbizzhub.com/uk',
+    },
+  },
   openGraph: {
     title: 'Global Bizz Hub | Free Business Directory for Pakistan, USA & UK',
     description:
@@ -35,12 +45,13 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [countries, categories, cities, regions, featuredBusinesses] = await Promise.all([
+  const [countries, categories, cities, regions, featuredBusinesses, stats] = await Promise.all([
     DirectoryRepository.getCountries(),
     DirectoryRepository.getCategories(),
     DirectoryRepository.getCities(),
     DirectoryRepository.getRegions(),
     DirectoryRepository.getFeaturedBusinesses(6),
+    DirectoryRepository.getDirectoryStats(),
   ]);
 
   // Schema.org Structured Data
@@ -90,7 +101,7 @@ export default async function HomePage() {
         name: 'Is listing my business on Global Bizz Hub free?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes! Standard business listing submissions on Global Bizz Hub are 100% free. Once you submit your details through our multi-step form, our editorial moderation team reviews the information before publishing it live on the directory.',
+          text: 'Yes! Standard business listing submissions on Global Bizz Hub are 100% free. Once you submit your details through our multi-step form, we check the information before publishing it live on the directory.',
         },
       },
       {
@@ -137,17 +148,17 @@ export default async function HomePage() {
           {/* Trust Pill */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white shadow-xs border border-emerald-200/70 text-xs font-semibold text-[#065F46] mb-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
             <ShieldCheck className="w-4 h-4 text-[#10B981]" />
-            <span>Verified International Directory • PK, US, UK</span>
+            <span>Free Business Directory • PK, US, UK</span>
           </div>
 
           {/* Main Headline */}
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#172B45] tracking-tight max-w-4xl mx-auto leading-tight sm:leading-none mb-6">
-            Global Bizz Hub: <span className="text-[#065F46]">Free Business Directory</span> for Pakistan, USA &amp; UK
+            <span className="text-[#065F46]">Free Business Directory</span> for Pakistan, USA &amp; UK
           </h1>
 
           {/* Subtitle */}
           <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
-            The global business directory and online directory for Pakistan, USA &amp; UK — find local software houses, hospitals, law advocates, financial consultants, and commercial services with direct contact details.
+            Find local software houses, hospitals, law firms, financial consultants and commercial services — with direct contact details — across 30 cities in Pakistan, USA and UK.
           </p>
 
           {/* Hero Search Box */}
@@ -178,23 +189,23 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          {/* Quick Metrics Bar */}
+          {/* Quick Metrics Bar — all numbers computed from real listings (Day 4) */}
           <div className="mt-14 pt-8 border-t border-slate-200/60 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl mx-auto">
             <div>
-              <div className="text-2xl font-black text-[#172B45]">3</div>
-              <div className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Countries Active</div>
+              <div className="text-2xl font-black text-[#172B45]">{stats.activeCountries}</div>
+              <div className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Countries with Listings</div>
             </div>
             <div>
-              <div className="text-2xl font-black text-[#172B45]">{cities.length}+</div>
+              <div className="text-2xl font-black text-[#172B45]">{stats.populatedCities}</div>
               <div className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Populated Cities</div>
             </div>
             <div>
-              <div className="text-2xl font-black text-[#172B45]">{categories.length}</div>
+              <div className="text-2xl font-black text-[#172B45]">{stats.coveredCategories}</div>
               <div className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Industries Covered</div>
             </div>
             <div>
-              <div className="text-2xl font-black text-[#10B981]">100%</div>
-              <div className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Editorial Moderated</div>
+              <div className="text-2xl font-black text-[#10B981]">{stats.totalListings.toLocaleString()}</div>
+              <div className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Business Listings</div>
             </div>
           </div>
 
@@ -244,7 +255,7 @@ export default async function HomePage() {
                 Our Top Listings
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                Verified establishments known for exceptional service quality and client satisfaction.
+                Featured businesses from our directory.
               </p>
             </div>
 

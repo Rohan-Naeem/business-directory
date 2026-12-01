@@ -5,6 +5,7 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 export const metadata: Metadata = {
   title: 'Terms & Conditions | Global Bizz Hub Directory',
   description: 'Terms and conditions governing the use of the Global Bizz Hub multi-country business directory.',
+  alternates: { canonical: 'https://www.globalbizzhub.com/terms' },
 };
 
 export default function TermsPage() {
@@ -34,10 +35,10 @@ export default function TermsPage() {
             </p>
 
             <h2 className="text-lg font-bold text-[#172B45] pt-2">
-              2. Editorial Moderation & Discretion
+              2. Listing Review & Discretion
             </h2>
             <p className="text-xs">
-              Global Bizz Hub reserves the full right to reject, modify, suspend, or permanently remove any listing, review, or image that violates our editorial policies, infringes third-party intellectual property, or promotes deceptive practices.
+              Global Bizz Hub reserves the full right to reject, modify, suspend, or permanently remove any listing, review, or image that violates our listing policies, infringes third-party intellectual property, or promotes deceptive practices.
             </p>
 
             <h2 className="text-lg font-bold text-[#172B45] pt-2">

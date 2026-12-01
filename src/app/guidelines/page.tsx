@@ -6,6 +6,7 @@ import { ShieldCheck, CheckCircle2, AlertTriangle, FileText } from 'lucide-react
 export const metadata: Metadata = {
   title: 'Listing Submission & Moderation Guidelines | Global Bizz Hub',
   description: 'Guidelines and quality standards for submitting and verifying commercial listings on Global Bizz Hub directory.',
+  alternates: { canonical: 'https://www.globalbizzhub.com/guidelines' },
 };
 
 export default function GuidelinesPage() {
@@ -17,7 +18,7 @@ export default function GuidelinesPage() {
         <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200/80 shadow-xs space-y-6">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#10B981]">
             <FileText className="w-4 h-4" />
-            <span>Editorial Standards</span>
+            <span>Listing Standards</span>
           </div>
 
           <h1 className="text-3xl font-extrabold text-[#172B45] tracking-tight">
@@ -26,7 +27,7 @@ export default function GuidelinesPage() {
 
           <div className="text-sm text-slate-600 leading-relaxed space-y-4">
             <p>
-              To maintain high organic search value and protect users from deceitful commercial practices, Global Bizz Hub enforces clear editorial criteria for listing approval.
+              To maintain high organic search value and protect users from deceitful commercial practices, Global Bizz Hub applies clear criteria for listing approval.
             </p>
 
             <h2 className="text-lg font-bold text-[#172B45] pt-3">

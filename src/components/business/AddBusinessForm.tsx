@@ -133,6 +133,7 @@ export const AddBusinessForm: React.FC<AddBusinessFormProps> = ({
   // Step 1 Validation
   const validateStep1 = () => {
     if (!name.trim()) return 'Business name is required.';
+    if (name.includes(',')) return 'Commas (,) are not allowed in business names. Please remove the comma before continuing.';
     if (!phone.trim()) return 'Official phone number is required.';
     if (!email.trim() || !email.includes('@')) return 'Valid business email is required.';
     if (!shortDesc.trim()) return 'A brief summary of your business is required.';
@@ -166,6 +167,11 @@ export const AddBusinessForm: React.FC<AddBusinessFormProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError('');
+    // Defense in depth: the name may have changed after step 1.
+    if (name.includes(',')) {
+      setFormError('Commas (,) are not allowed in business names. Please remove the comma before continuing.');
+      return;
+    }
     setIsSubmitting(true);
 
     try {
@@ -231,7 +237,7 @@ export const AddBusinessForm: React.FC<AddBusinessFormProps> = ({
             Listing Submitted for Review!
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md mx-auto">
-            Your listing for <strong>{submissionSuccess.name}</strong> has been saved. To ensure directory accuracy and prevent spam, our moderation team will review and approve your submission within 24 hours.
+            Your listing for <strong>{submissionSuccess.name}</strong> has been saved. To ensure directory accuracy and prevent spam, we will check and approve your submission.
           </p>
           {submissionSuccess.savedToDatabase === false && isSupabaseConfigured() && (
             <p className="text-xs sm:text-sm text-rose-600 font-semibold leading-relaxed max-w-md mx-auto">
@@ -326,9 +332,19 @@ export const AddBusinessForm: React.FC<AddBusinessFormProps> = ({
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. Systems Limited, Shaukat Khanum, Apex Cloud..."
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium focus:border-emerald-500 focus:outline-hidden"
+                placeholder="e.g. City Dental Care"
+                className={`w-full px-4 py-2.5 rounded-xl border text-sm font-medium focus:outline-hidden ${
+                  name.includes(',')
+                    ? 'border-red-500 bg-red-50/50 focus:border-red-500'
+                    : 'border-slate-200 focus:border-emerald-500'
+                }`}
               />
+              {name.includes(',') && (
+                <p className="mt-1.5 text-xs font-semibold text-red-600 flex items-center gap-1.5">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  Commas (,) are not allowed in business names. Please remove the comma before continuing.
+                </p>
+              )}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -665,7 +681,7 @@ export const AddBusinessForm: React.FC<AddBusinessFormProps> = ({
 
             <div className="p-4 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs text-emerald-900 leading-relaxed">
               <span className="font-bold block mb-1">Standard Listing Submission: 100% Free</span>
-              By clicking "Submit for Review", you affirm that you represent this commercial enterprise or have legal authority to request its publication. Our editorial team validates telephone and address credentials before public listing.
+              By clicking "Submit for Review", you affirm that you represent this commercial enterprise or have legal authority to request its publication. We check your details before public listing.
             </div>
           </div>
         )}
@@ -697,7 +713,7 @@ export const AddBusinessForm: React.FC<AddBusinessFormProps> = ({
           ) : (
             <button
               type="submit"
-              disabled={isSubmitting}
+              disabled={isSubmitting || name.includes(',')}
               className="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-[#10B981] hover:bg-[#059669] text-white text-sm font-bold shadow-md shadow-emerald-700/20 transition-all disabled:opacity-50 cursor-pointer"
             >
               <CheckCircle2 className="w-4 h-4" />

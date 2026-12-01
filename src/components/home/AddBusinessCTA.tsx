@@ -19,7 +19,7 @@ export const AddBusinessCTA: React.FC = () => {
         </h2>
 
         <p className="text-sm sm:text-base text-emerald-100/90 leading-relaxed mb-6">
-          Reach thousands of customers searching for trusted local businesses in Pakistan, the United States, and the United Kingdom. Standard listing submissions are 100% free and undergo editorial review to maintain high directory trust.
+          Reach thousands of customers searching for trusted local businesses in Pakistan, the United States, and the United Kingdom. Standard listing submissions are 100% free and are checked before publishing to maintain high directory trust.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8 text-xs text-emerald-100 font-medium">
@@ -37,7 +37,7 @@ export const AddBusinessCTA: React.FC = () => {
           </div>
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0" />
-            <span>Genuine customer reviews and rating management</span>
+            <span>A public profile customers can review</span>
           </div>
         </div>
 
