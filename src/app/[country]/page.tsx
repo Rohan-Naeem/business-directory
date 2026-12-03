@@ -32,7 +32,7 @@ const COUNTRY_META_OVERRIDES: Record<string, { h1?: string; title?: string; desc
   },
   usa: {
     description:
-      'Find local businesses in the United States — one of the top free business listing sites in USA. Search by city and category, see contact details, and list your business free.',
+      'Find local businesses in the United States — one of the top free business listing sites in USA. Search our directory listings by city and category, see contact details, and list your business free.',
   },
   uk: {
     description:
@@ -128,6 +128,18 @@ export default async function CountryDirectoryPage({ params }: CountryPageProps)
         </div>
 
         {/* Cities Section */}
+        {/* USA-only about copy — Group A keywords, day 1 (10 keywords, each used once). */}
+        {country.slug === 'usa' && (
+          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-xs mb-10">
+            <h2 className="font-bold text-base text-[#172B45] mb-2">
+              About the USA Business Directory
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Global Bizz Hub is a business directory business that runs a free business listing directory for the United States — an online business listing service where every free listing is checked before it goes live. Use our directory listings to search a small business directory of local companies, or browse the full businesses list by city and category. Whether you are comparing business directory sites or the top 100 free business listing sites in USA, this is one of the business listing sites USA owners use to find real companies and list their own for free.
+            </p>
+          </div>
+        )}
+
         <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-xs mb-10">
           <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
             <h2 className="font-bold text-base text-[#172B45] flex items-center gap-2">
