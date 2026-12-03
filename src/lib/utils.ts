@@ -2,6 +2,7 @@ import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { BusinessHour } from './types';
 import { BUSINESS_LOGOS } from './data/business-logos';
+import { BUSINESS_COVERS, BUSINESS_BUILDING_PHOTOS } from './data/business-covers';
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -168,4 +169,37 @@ export function getBusinessLogoUrl(business: { website?: string }): string | nul
   } catch {
     return null;
   }
+}
+
+/**
+ * Cover photo for a business card / business page. Priority: a real photo OF
+ * the place (verified Wikimedia photo, by slug) first, then the business's own
+ * og:image banner (by website domain). Returns null when neither exists — the
+ * caller then shows the logo tile instead. Never a stock or guessed photo.
+ */
+export function getBusinessCoverUrl(business: { slug: string; website?: string }): string | null {
+  const photo = BUSINESS_BUILDING_PHOTOS[business.slug];
+  if (photo) return photo;
+  const site = (business.website || '').trim();
+  if (!site) return null;
+  try {
+    const host = new URL(site.startsWith('http') ? site : `https://${site}`).hostname.toLowerCase();
+    if (!host || !host.includes('.')) return null;
+    const bare = host.replace(/^www\./, '');
+    return BUSINESS_COVERS[host] || BUSINESS_COVERS[bare] || BUSINESS_COVERS[`www.${bare}`] || null;
+  } catch {
+    return null;
+  }
+}
+
+/** Two-letter initials from a business name, e.g. "Shaukat Khanum" -> "SK". */
+export function getBusinessInitials(name: string): string {
+  const stop = new Set(['the', 'and', 'of', 'for', 'a', 'an', '&']);
+  const words = (name || '')
+    .replace(/[^A-Za-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w && !stop.has(w.toLowerCase()));
+  if (words.length === 0) return 'B';
+  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+  return (words[0][0] + words[1][0]).toUpperCase();
 }

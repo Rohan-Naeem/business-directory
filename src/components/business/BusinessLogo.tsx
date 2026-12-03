@@ -2,27 +2,35 @@
 
 import { useState } from 'react';
 import type { Business } from '@/lib/types';
-import { getBusinessLogoUrl } from '@/lib/utils';
-import { CategoryIcon } from '../ui/CategoryIcon';
+import { getBusinessInitials, getBusinessLogoUrl } from '@/lib/utils';
 
 interface BusinessLogoProps {
   business: Business;
-  iconName: string;
-  iconClassName?: string;
   imageClassName?: string;
+  initialsClassName?: string;
 }
 
-/** Renders the business logo; falls back to the category icon if the logo fails to load. */
+/**
+ * Renders the business logo (real logo, else favicon). When the business has
+ * no logo at all — or the logo fails to load — it shows the business's own
+ * initials instead of a generic icon, so every card has a real visual.
+ */
 export function BusinessLogo({
   business,
-  iconName,
-  iconClassName = 'w-12 h-12',
   imageClassName = 'w-full h-full object-contain',
+  initialsClassName = 'text-2xl',
 }: BusinessLogoProps) {
   const [failed, setFailed] = useState(false);
   const logoUrl = getBusinessLogoUrl(business);
   if (!logoUrl || failed) {
-    return <CategoryIcon name={iconName} className={iconClassName} />;
+    return (
+      <span
+        className={`flex items-center justify-center font-extrabold text-[#065F46] leading-none select-none ${initialsClassName}`}
+        aria-label={`${business.name} initials`}
+      >
+        {getBusinessInitials(business.name)}
+      </span>
+    );
   }
   return (
     <img

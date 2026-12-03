@@ -11,7 +11,7 @@ import {
   ExternalLink 
 } from 'lucide-react';
 import { Business } from '@/lib/types';
-import { checkBusinessOpenStatus, getBusinessLogoUrl, getBusinessTimezone, truncateText } from '@/lib/utils';
+import { checkBusinessOpenStatus, getBusinessCoverUrl, getBusinessTimezone, truncateText } from '@/lib/utils';
 import { CategoryIcon } from '../ui/CategoryIcon';
 import { BusinessLogo } from './BusinessLogo';
 import CountryFlag from '../ui/CountryFlag';
@@ -25,31 +25,26 @@ export const BusinessCard: React.FC<BusinessCardProps> = ({ business, priorityIm
   // Badge uses the business's own timezone; no badge at all when no hours stored (Day 5)
   const hasHours = (business.hours?.length ?? 0) > 0;
   const openStatus = checkBusinessOpenStatus(business.hours, getBusinessTimezone(business));
+  // Cover: a real photo of the place / the business's own banner first; the
+  // logo tile below handles the rest (logo, favicon, or initials — never a bare icon).
+  const coverUrl = business.cover_image_url || getBusinessCoverUrl(business);
 
   return (
     <article className="group bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-lg hover:border-emerald-200 transition-all duration-200 flex flex-col overflow-hidden">
       {/* Cover Image & Badges */}
       <div className="relative h-44 w-full bg-slate-100 overflow-hidden">
-        {business.cover_image_url ? (
+        {coverUrl ? (
           <img
-            src={business.cover_image_url}
+            src={coverUrl}
             alt={`${business.name} preview`}
             loading={priorityImage ? 'eager' : 'lazy'}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           />
         ) : (
           <div className="w-full h-full bg-gradient-to-tr from-slate-100 to-emerald-50/50 flex items-center justify-center text-slate-300">
-            {getBusinessLogoUrl(business) ? (
-              <div className="w-20 h-20 rounded-2xl bg-white shadow-md flex items-center justify-center p-2.5">
-                <BusinessLogo
-                  business={business}
-                  iconName={business.category?.icon || 'Building2'}
-                  iconClassName="w-12 h-12"
-                />
-              </div>
-            ) : (
-              <CategoryIcon name={business.category?.icon || 'Building2'} className="w-12 h-12" />
-            )}
+            <div className="w-20 h-20 rounded-2xl bg-white shadow-md flex items-center justify-center p-2.5">
+              <BusinessLogo business={business} />
+            </div>
           </div>
         )}
 

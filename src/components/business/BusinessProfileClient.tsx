@@ -21,7 +21,7 @@ import {
   BadgeCheck
 } from 'lucide-react';
 import { Business, Review } from '@/lib/types';
-import { checkBusinessOpenStatus, formatTime, formatDate, getBusinessLogoUrl, getBusinessTimezone, getNowInTimezone } from '@/lib/utils';
+import { checkBusinessOpenStatus, formatTime, formatDate, getBusinessCoverUrl, getBusinessTimezone, getNowInTimezone } from '@/lib/utils';
 import { ReviewModal } from './ReviewModal';
 import { ReportModal } from './ReportModal';
 import { ClaimModal } from './ClaimModal';
@@ -47,6 +47,9 @@ export const BusinessProfileClient: React.FC<BusinessProfileClientProps> = ({
   // Open status uses the business's own timezone; no badge when no hours stored (Day 5)
   const hasHours = (business.hours?.length ?? 0) > 0;
   const openStatus = checkBusinessOpenStatus(business.hours, getBusinessTimezone(business));
+  // Cover: a real photo of the place / the business's own banner first; the
+  // logo tile below handles the rest (logo, favicon, or initials — never a bare icon).
+  const coverUrl = business.cover_image_url || getBusinessCoverUrl(business);
   const todayInBusinessTimezone = getNowInTimezone(getBusinessTimezone(business)).day;
 
   const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -65,25 +68,17 @@ export const BusinessProfileClient: React.FC<BusinessProfileClientProps> = ({
       <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
         {/* Cover Photo */}
         <div className="relative h-64 sm:h-80 w-full bg-slate-100 overflow-hidden">
-          {business.cover_image_url ? (
+          {coverUrl ? (
             <img
-              src={business.cover_image_url}
+              src={coverUrl}
               alt={`${business.name} storefront`}
               className="w-full h-full object-cover"
             />
           ) : (
             <div className="w-full h-full bg-gradient-to-tr from-[#065F46] to-[#10B981] flex items-center justify-center text-white/30">
-              {getBusinessLogoUrl(business) ? (
-                <div className="w-28 h-28 rounded-3xl bg-white shadow-lg flex items-center justify-center p-3">
-                  <BusinessLogo
-                    business={business}
-                    iconName={business.category?.icon || 'Building2'}
-                    iconClassName="w-20 h-20"
-                  />
-                </div>
-              ) : (
-                <CategoryIcon name={business.category?.icon || 'Building2'} className="w-20 h-20" />
-              )}
+              <div className="w-28 h-28 rounded-3xl bg-white shadow-lg flex items-center justify-center p-3">
+                <BusinessLogo business={business} initialsClassName="text-5xl" />
+              </div>
             </div>
           )}
 
