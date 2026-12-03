@@ -1,6 +1,7 @@
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { BusinessHour } from './types';
+import { BUSINESS_LOGOS } from './data/business-logos';
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -156,12 +157,14 @@ export function getBusinessLogoUrl(business: { website?: string }): string | nul
   const site = (business.website || '').trim();
   if (!site) return null;
   try {
-    const host = new URL(site.startsWith('http') ? site : `https://${site}`).hostname.replace(
-      /^www\./,
-      '',
-    );
+    const host = new URL(site.startsWith('http') ? site : `https://${site}`).hostname.toLowerCase();
     if (!host || !host.includes('.')) return null;
-    return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128`;
+    // Real 180px logo published by the business itself (verified 3 Dec 2026).
+    const bare = host.replace(/^www\./, '');
+    const realLogo = BUSINESS_LOGOS[host] || BUSINESS_LOGOS[bare] || BUSINESS_LOGOS[`www.${bare}`];
+    if (realLogo) return realLogo;
+    // Fallback: the business's favicon via Google's favicon service.
+    return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(bare)}&sz=128`;
   } catch {
     return null;
   }
