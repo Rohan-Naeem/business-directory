@@ -6,6 +6,7 @@ import { DirectoryRepository } from '@/lib/data/repository';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import CountryFlag from '@/components/ui/CountryFlag';
 import { BusinessCard } from '@/components/business/BusinessCard';
+import { RegionDirectoryPage } from '@/components/region/RegionDirectoryPage';
 import { CategoryIcon } from '@/components/ui/CategoryIcon';
 import { MapPin, Search, PlusCircle, ArrowRight, Building2, CheckCircle2 } from 'lucide-react';
 
@@ -24,6 +25,31 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
   ]);
 
   if (!country || !city) {
+    // Day 6: the second segment may be a region slug (e.g. /pakistan/punjab)
+    // instead of a city slug. Regions share this route because a separate
+    // [country]/[region] route would be the identical pattern and clash
+    // with [country]/[city]. Region slugs never collide with city slugs.
+    if (country && !city) {
+      const region = await DirectoryRepository.getRegionBySlug(countrySlug, citySlug);
+      // Regions with no cities have no page (e.g. Balochistan, Florida).
+      if (region) {
+        const regionCities = await DirectoryRepository.getCities({ regionId: region.id });
+        if (regionCities.length > 0) {
+          return {
+            title: `${region.name} Business Directory, ${country.name} - Find Local Businesses`,
+            description: `Find local businesses in ${region.name}, ${country.name}. Browse businesses across the region's cities by category, with contact details and reviews where listed.`,
+            alternates: {
+              canonical: `https://www.globalbizzhub.com/${country.slug}/${region.slug}`,
+            },
+            openGraph: {
+              title: `${region.name} Business Directory | ${country.name}`,
+              description: `Explore businesses in ${region.name}, ${country.name}.`,
+              url: `https://www.globalbizzhub.com/${country.slug}/${region.slug}`,
+            },
+          };
+        }
+      }
+    }
     return { title: 'City Directory Not Found' };
   }
 
@@ -67,8 +93,46 @@ export default async function CityDirectoryPage({ params }: CityPageProps) {
     DirectoryRepository.getCityBySlug(countrySlug, citySlug),
   ]);
 
-  if (!country || !city) {
+  if (!country) {
     notFound();
+  }
+
+  // Day 6: region slug in place of a city slug (e.g. /pakistan/punjab) —
+  // render the region page listing its cities and their businesses.
+  if (!city) {
+    const region = await DirectoryRepository.getRegionBySlug(countrySlug, citySlug);
+    if (!region) {
+      notFound();
+    }
+
+    const [regionCities, allCities, regions, searchResult] = await Promise.all([
+      DirectoryRepository.getCities({ regionId: region.id }),
+      DirectoryRepository.getCities({ countryId: country.id }),
+      DirectoryRepository.getRegions(country.id),
+      // Show ALL businesses of this region (no region has more than
+      // ~100 listings, so 1000 is effectively "all").
+      DirectoryRepository.searchBusinesses({ country: country.slug, region: region.slug, limit: 1000 }),
+    ]);
+
+    const siblingRegions = regions.filter(
+      (r) => r.id !== region.id && allCities.some((c) => c.region_id === r.id),
+    );
+
+    // Regions with no cities have no page (e.g. Balochistan, Florida).
+    if (regionCities.length === 0) {
+      notFound();
+    }
+
+    return (
+      <RegionDirectoryPage
+        country={country}
+        region={region}
+        cities={regionCities}
+        businesses={searchResult.businesses}
+        total={searchResult.total}
+        siblingRegions={siblingRegions}
+      />
+    );
   }
 
   const [categories, nearbyCities, searchResult] = await Promise.all([

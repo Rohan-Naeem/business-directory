@@ -161,14 +161,28 @@ export default async function CountryDirectoryPage({ params }: CountryPageProps)
             <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-2">
               Regions & Provinces:
             </span>
-            {regions.map((reg) => (
-              <span
-                key={reg.id}
-                className="text-xs px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium"
-              >
-                {reg.name}
-              </span>
-            ))}
+            {regions.map((reg) => {
+              // Day 6: regions with at least one city link to their region
+              // page (/{country}/{region}); regions with no cities yet
+              // (e.g. Balochistan, Florida) stay plain text — no dead link.
+              const hasCities = cities.some((c) => c.region_id === reg.id);
+              return hasCities ? (
+                <Link
+                  key={reg.id}
+                  href={`/${country.slug}/${reg.slug}`}
+                  className="text-xs px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-100 hover:text-emerald-900 text-slate-700 font-medium transition-colors"
+                >
+                  {reg.name}
+                </Link>
+              ) : (
+                <span
+                  key={reg.id}
+                  className="text-xs px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium"
+                >
+                  {reg.name}
+                </span>
+              );
+            })}
           </div>
         </div>
 

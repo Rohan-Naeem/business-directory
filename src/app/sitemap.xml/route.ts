@@ -6,11 +6,13 @@ export async function GET() {
   // still points at the old vercel.app host, so the sitemap must not trust it.
   const baseUrl = 'https://www.globalbizzhub.com';
 
-  const [countries, cities, categories, searchResult] = await Promise.all([
+  const [countries, cities, categories, searchResult, regions] = await Promise.all([
     DirectoryRepository.getCountries(),
     DirectoryRepository.getCities(),
     DirectoryRepository.getCategories(),
     DirectoryRepository.searchBusinesses({ limit: 2000 }),
+    // Day 6: region pages (only regions with at least one city have one).
+    DirectoryRepository.getRegions(),
   ]);
 
   const staticUrls = [
@@ -43,6 +45,20 @@ export async function GET() {
     };
   });
 
+  // Region URLs — only regions with at least one city have a page (Day 6).
+  // Regions with no cities (Balochistan, Florida) have no page and no link.
+  const regionUrls = regions
+    .filter((region) => cities.some((city) => city.region_id === region.id))
+    .map((region) => {
+      const country = countries.find((c) => c.id === region.country_id);
+      const countrySlug = country?.slug || 'pakistan';
+      return {
+        loc: `${baseUrl}/${countrySlug}/${region.slug}`,
+        priority: '0.7',
+        changefreq: 'weekly',
+      };
+    });
+
   // Category URLs
   const categoryUrls = categories.map(cat => ({
     loc: `${baseUrl}/categories/${cat.slug}`,
@@ -62,6 +78,7 @@ export async function GET() {
     ...countryUrls,
     ...categoryUrls,
     ...cityUrls,
+    ...regionUrls,
     ...businessUrls,
   ];
 
