@@ -19,42 +19,42 @@ interface CategoryPageProps {
 // wording in meta: the site's listings are unverified.
 const CATEGORY_META_OVERRIDES: Record<string, { title: string; description: string }> = {
   'it-software': {
-    title: 'IT & Software Companies in Pakistan, USA & UK | Global Bizz Hub',
+    title: 'IT & Software Companies in Pakistan, USA & UK',
     description:
       'Find IT & software companies in Pakistan, USA and UK — software development, cloud, AI, web & mobile apps. Browse by city, list your business free.',
   },
   'hotels-travel': {
-    title: 'Hotels & Travel in Pakistan, USA & UK | Global Bizz Hub',
+    title: 'Hotels & Travel in Pakistan, USA & UK',
     description:
       'Find hotels and travel businesses in Pakistan, USA and UK — boutique hotels, resorts, travel agencies and serviced apartments. Browse by city.',
   },
   'restaurants-food': {
-    title: 'Restaurants & Dining in Pakistan, USA & UK | Global Bizz Hub',
+    title: 'Restaurants & Dining in Pakistan, USA & UK',
     description:
       'Find restaurants and dining spots in Pakistan, USA and UK — fine dining, cafes, bakeries and local cuisine. Browse by city, list your restaurant free.',
   },
   'construction-real-estate': {
-    title: 'Construction & Real Estate in Pakistan, USA & UK | Global Bizz Hub',
+    title: 'Construction & Real Estate in Pakistan, USA & UK',
     description:
       'Find construction and real estate businesses in Pakistan, USA and UK — contractors, architects, brokers & engineers. Browse by city, list your business free.',
   },
   'healthcare': {
-    title: 'Healthcare Directory Pakistan, USA & UK | Global Bizz Hub',
+    title: 'Healthcare Directory Pakistan, USA & UK',
     description:
       'Find hospitals, dental clinics, pharmacies and diagnostic centres in Pakistan, USA & UK. Browse healthcare businesses by city and list yours free.',
   },
   'banking-finance': {
-    title: 'Banking & Finance in Pakistan, USA & UK | Global Bizz Hub',
+    title: 'Banking & Finance in Pakistan, USA & UK',
     description:
       'Find banks, accounting firms, investment advisors and insurance agencies in Pakistan, USA & UK. Browse finance businesses by city and list yours free.',
   },
   'automotive': {
-    title: 'Automotive Directory Pakistan, USA & UK | Global Bizz Hub',
+    title: 'Automotive Directory Pakistan, USA & UK',
     description:
       'Find car dealerships, repair workshops, auto parts and vehicle rentals in Pakistan, USA & UK. Browse by city, compare listings, and list your business free.',
   },
   'education': {
-    title: 'Education Directory Pakistan, USA & UK | Global Bizz Hub',
+    title: 'Education Directory Pakistan, USA & UK',
     description:
       'Find colleges, universities, vocational academies and tutoring centres in Pakistan, USA & UK. Browse by city, compare listings, and list your business free.',
   },

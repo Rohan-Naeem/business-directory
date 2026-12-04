@@ -137,6 +137,12 @@ export default async function CountryDirectoryPage({ params }: CountryPageProps)
             <p className="text-sm text-slate-600 leading-relaxed">
               Global Bizz Hub is a business directory business that runs a free business listing directory for the United States — an online business listing service where every free listing is checked before it goes live. Use our directory listings to search a small business directory of local companies, or browse the full businesses list by city and category. Whether you are comparing business directory sites or the top 100 free business listing sites in USA, this is one of the business listing sites USA owners use to find real companies and list their own for free.
             </p>
+            <p className="text-sm text-slate-600 leading-relaxed mt-3">
+              When owners compare USA business listing sites, they usually want two things: a free place to list and real customers who find it. This directory is one of the free business listing sites USA owners use to get found, and every entry appears in our businesses lists by city and category. Most listing sites only show a name and a phone number — here you also get the address, website and category. We do not sell paid listings: a business cannot pay for a higher place in the results, and every listing is checked before it goes live.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed mt-3">
+              If you are comparing USA business directory sites, look for the ones that show real contact details for every business. A quick way to check any company is to look it up on more than one of the US business listing websites and see that the name, address and phone match — that is how to find if a business is legitimate before you call or pay. You can also browse the business listing websites in USA from our city pages, or search any business listing online here by name, city or category.
+            </p>
           </div>
         )}
 
