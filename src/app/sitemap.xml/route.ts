@@ -15,34 +15,28 @@ export async function GET() {
     DirectoryRepository.getRegions(),
   ]);
 
+  // Plain original sitemap: loc entries only, no priority / changefreq /
+  // lastmod (boss, 4 Dec — those tags belong to the local site only).
   const staticUrls = [
-    { loc: `${baseUrl}`, priority: '1.0', changefreq: 'daily' },
-    { loc: `${baseUrl}/categories`, priority: '0.8', changefreq: 'weekly' },
-    { loc: `${baseUrl}/guides/software-companies-in-lahore`, priority: '0.8', changefreq: 'weekly' },
-    { loc: `${baseUrl}/add-business`, priority: '0.7', changefreq: 'monthly' },
-    { loc: `${baseUrl}/about`, priority: '0.5', changefreq: 'monthly' },
-    { loc: `${baseUrl}/contact`, priority: '0.5', changefreq: 'monthly' },
-    { loc: `${baseUrl}/guidelines`, priority: '0.5', changefreq: 'monthly' },
-    { loc: `${baseUrl}/privacy`, priority: '0.3', changefreq: 'yearly' },
-    { loc: `${baseUrl}/terms`, priority: '0.3', changefreq: 'yearly' },
+    `${baseUrl}`,
+    `${baseUrl}/categories`,
+    `${baseUrl}/guides/software-companies-in-lahore`,
+    `${baseUrl}/add-business`,
+    `${baseUrl}/about`,
+    `${baseUrl}/contact`,
+    `${baseUrl}/guidelines`,
+    `${baseUrl}/privacy`,
+    `${baseUrl}/terms`,
   ];
 
   // Country URLs
-  const countryUrls = countries.map(c => ({
-    loc: `${baseUrl}/${c.slug}`,
-    priority: '0.8',
-    changefreq: 'weekly',
-  }));
+  const countryUrls = countries.map(c => `${baseUrl}/${c.slug}`);
 
   // City URLs
   const cityUrls = cities.map(city => {
     const country = countries.find(c => c.id === city.country_id);
     const countrySlug = country?.slug || 'pakistan';
-    return {
-      loc: `${baseUrl}/${countrySlug}/${city.slug}`,
-      priority: '0.7',
-      changefreq: 'weekly',
-    };
+    return `${baseUrl}/${countrySlug}/${city.slug}`;
   });
 
   // Region URLs — only regions with at least one city have a page (Day 6).
@@ -52,26 +46,14 @@ export async function GET() {
     .map((region) => {
       const country = countries.find((c) => c.id === region.country_id);
       const countrySlug = country?.slug || 'pakistan';
-      return {
-        loc: `${baseUrl}/${countrySlug}/${region.slug}`,
-        priority: '0.7',
-        changefreq: 'weekly',
-      };
+      return `${baseUrl}/${countrySlug}/${region.slug}`;
     });
 
   // Category URLs
-  const categoryUrls = categories.map(cat => ({
-    loc: `${baseUrl}/categories/${cat.slug}`,
-    priority: '0.8',
-    changefreq: 'weekly',
-  }));
+  const categoryUrls = categories.map(cat => `${baseUrl}/categories/${cat.slug}`);
 
   // Approved Business Profile URLs
-  const businessUrls = searchResult.businesses.map(b => ({
-    loc: `${baseUrl}/business/${b.slug}`,
-    priority: '0.6',
-    changefreq: 'monthly',
-  }));
+  const businessUrls = searchResult.businesses.map(b => `${baseUrl}/business/${b.slug}`);
 
   const allUrls = [
     ...staticUrls,
@@ -87,9 +69,7 @@ export async function GET() {
 ${allUrls
   .map(
     url => `  <url>
-    <loc>${url.loc}</loc>
-    <changefreq>${url.changefreq}</changefreq>
-    <priority>${url.priority}</priority>
+    <loc>${url}</loc>
   </url>`
   )
   .join('\n')}
