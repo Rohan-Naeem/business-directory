@@ -143,6 +143,9 @@ export default async function CountryDirectoryPage({ params }: CountryPageProps)
             <p className="text-sm text-slate-600 leading-relaxed mt-3">
               If you are comparing USA business directory sites, look for the ones that show real contact details for every business. A quick way to check any company is to look it up on more than one of the US business listing websites and see that the name, address and phone match — that is how to find if a business is legitimate before you call or pay. You can also browse the business listing websites in USA from our city pages, or search any business listing online here by name, city or category.
             </p>
+            <p className="text-sm text-slate-600 leading-relaxed mt-3">
+              Local business listing services work best when they are simple: a business listing service should let any owner put up a free company listing in minutes, with no payment and no sales call. You can list your company for free here, and your business appears on the free business listing sites list in USA that owners actually search — one of the free USA business listing sites and US free business listing sites where customers look first. Unlike paid directories, the business listing free sites on this page cost nothing — and the free business listing websites here show the same checked contact details as any US business listing sites you will find elsewhere.
+            </p>
           </div>
         )}
 
