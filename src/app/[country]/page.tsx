@@ -146,6 +146,9 @@ export default async function CountryDirectoryPage({ params }: CountryPageProps)
             <p className="text-sm text-slate-600 leading-relaxed mt-3">
               Local business listing services work best when they are simple: a business listing service should let any owner put up a free company listing in minutes, with no payment and no sales call. You can list your company for free here, and your business appears on the free business listing sites list in USA that owners actually search — one of the free USA business listing sites and US free business listing sites where customers look first. Unlike paid directories, the business listing free sites on this page cost nothing — and the free business listing websites here show the same checked contact details as any US business listing sites you will find elsewhere.
             </p>
+            <p className="text-sm text-slate-600 leading-relaxed mt-3">
+              Business listing sites in USA are not all the same, and a free listing for business owners is the simplest way to be found: you can list your company in minutes, or list your self as a sole trader, and appear in any list of business listing pages that customers actually open. Unlike business listing sites for USA visitors that charge for every click, the free business listing websites USA owners rely on show the same checked details as the business listing sites USA searchers trust. A local business directory listing also helps your local SEO business listings, so your business shows up when nearby customers search — and if you ever want a business listing report of where your listing appears, the directory keeps that record for you. If you are asking what is a company directory, it is simply a list of businesses with the contact details customers need to find them and get in touch.
+            </p>
           </div>
         )}
 
