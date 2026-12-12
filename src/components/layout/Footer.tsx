@@ -19,7 +19,7 @@ export const Footer: React.FC = () => {
             </Link>
             
             <p className="text-sm leading-relaxed text-slate-400 max-w-sm">
-              Global Bizz Hub is an authoritative, multi-country business directory platform connecting customers with verified services, healthcare providers, legal advisors, IT firms, and local enterprises across Pakistan, the United States, and the United Kingdom.
+              Global Bizz Hub is an authoritative, multi-country business directory platform connecting customers with local services, healthcare providers, legal advisors, IT firms, and local enterprises across Pakistan, the United States, and the United Kingdom.
             </p>
 
             <div className="pt-2 flex flex-col gap-2 text-xs text-slate-400">

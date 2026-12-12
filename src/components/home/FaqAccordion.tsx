@@ -17,7 +17,7 @@ const FAQS: FaqItem[] = [
   },
   {
     question: 'How does business verification work?',
-    answer: 'No listing carries a Verified badge yet. Business owners will soon be able to claim their listing and confirm their phone number and email, and only then will a listing show the green "Verified" badge.',
+    answer: 'No listing carries a Verified badge yet. Business owners can claim their listing and confirm their phone number and email, and only then will a listing show the green "Verified" badge.',
   },
   {
     question: 'Can business owners update or edit their listing information?',
