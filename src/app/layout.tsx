@@ -22,20 +22,8 @@ export const metadata: Metadata = {
   // Canonical domain, hardcoded: the Vercel NEXT_PUBLIC_SITE_URL variable
   // still points at the old vercel.app host.
   metadataBase: new URL('https://www.globalbizzhub.com'),
-  keywords: [
-    'business directory',
-    'pakistan businesses',
-    'usa business listings',
-    'uk business directory',
-    'free business directory pakistan',
-    'pakistan business directory',
-    'find local businesses near me',
-    'list your business free',
-    'lahore software houses',
-    'karachi hospitals',
-    'london lawyers',
-    'new york doctors',
-  ],
+  // Day 7: no meta keywords tag — Google ignores it and it only leaks
+  // target terms to competitors.
   authors: [{ name: 'Global Bizz Hub' }],
   verification: {
     google: 'F35rqbBVg6ENbyYrUl2NkJEeMcFJ85l4w1VI4RaCMEo',

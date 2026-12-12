@@ -143,8 +143,39 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
     DirectoryRepository.searchBusinesses({ category: category.slug, limit: 1000 }),
   ]);
 
+  // Schema.org BreadcrumbList JSON-LD (Day 7)
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://www.globalbizzhub.com',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Categories',
+        item: 'https://www.globalbizzhub.com/categories',
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: `${category.name} Directory`,
+        item: `https://www.globalbizzhub.com/categories/${category.slug}`,
+      },
+    ],
+  };
+
   return (
     <div className="bg-[#F7F9FC] min-h-screen py-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Breadcrumbs */}

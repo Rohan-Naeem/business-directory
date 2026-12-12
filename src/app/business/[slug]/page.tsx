@@ -84,12 +84,35 @@ export default async function BusinessProfilePage({ params }: BusinessPageProps)
     };
   }
 
+  // Schema.org BreadcrumbList JSON-LD (Day 7)
+  const breadcrumbItems: { '@type': string; position: number; name: string; item: string }[] = [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.globalbizzhub.com' },
+  ];
+  if (business.country) {
+    breadcrumbItems.push({ '@type': 'ListItem', position: breadcrumbItems.length + 1, name: business.country.name, item: `https://www.globalbizzhub.com/${business.country.slug}` });
+  }
+  if (business.country && business.city) {
+    breadcrumbItems.push({ '@type': 'ListItem', position: breadcrumbItems.length + 1, name: business.city.name, item: `https://www.globalbizzhub.com/${business.country.slug}/${business.city.slug}` });
+  }
+  breadcrumbItems.push({ '@type': 'ListItem', position: breadcrumbItems.length + 1, name: business.name, item: `https://www.globalbizzhub.com/business/${business.slug}` });
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbItems,
+  };
+
   return (
     <div className="bg-[#F7F9FC] min-h-screen py-8">
       {/* LocalBusiness Structured Data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+      />
+
+      {/* BreadcrumbList Structured Data */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
