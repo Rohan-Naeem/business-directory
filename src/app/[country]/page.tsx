@@ -149,6 +149,9 @@ export default async function CountryDirectoryPage({ params }: CountryPageProps)
             <p className="text-sm text-slate-600 leading-relaxed mt-3">
               Business listing sites in USA are not all the same, and a free listing for business owners is the simplest way to be found: you can list your company in minutes, or list your self as a sole trader, and appear in any list of business listing pages that customers actually open. Unlike business listing sites for USA visitors that charge for every click, the free business listing websites USA owners rely on show the same checked details as the business listing sites USA searchers trust. A local business directory listing also helps your local SEO business listings, so your business shows up when nearby customers search — and if you ever want a business listing report of where your listing appears, the directory keeps that record for you. If you are asking what is a company directory, it is simply a list of businesses with the contact details customers need to find them and get in touch.
             </p>
+            <p className="text-sm text-slate-600 leading-relaxed mt-3">
+              So, what are business directories? They are searchable collections of business profiles — name, address, phone number, website and category — organized by city and trade, so customers can compare local companies before they call. On Global Bizz Hub, listing stays free for owners and every entry is checked, so customers get contact details they can trust.
+            </p>
           </div>
         )}
 
