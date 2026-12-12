@@ -5,6 +5,7 @@ import { revalidatePath } from 'next/cache';
 import { ADMIN_COOKIE, isAdminSession } from '@/lib/admin-auth';
 import { DirectoryRepository } from '@/lib/data/repository';
 import { GEOGRAPHIC_DATA_PACKAGES } from '@/lib/data/geo-data';
+import type { Business } from '@/lib/types';
 
 // All admin mutations live here as Server Actions, not /api fetches.
 //
@@ -45,7 +46,7 @@ async function checkAdmin(token?: string): Promise<{ ok: boolean; diag: string }
 
 export async function updateListingStatusAction(
   id: string,
-  status: 'approved' | 'rejected' | 'pending',
+  status: Business['status'],
   slug?: string,
   token?: string,
 ): Promise<ActionResult> {
@@ -54,6 +55,18 @@ export async function updateListingStatusAction(
     if (!auth.ok) return { success: false, error: `Admin login required. ${auth.diag}` };
     const ok = await DirectoryRepository.updateBusinessStatus(id, status, slug);
     if (!ok) return { success: false, error: 'Status update failed in database. Check SUPABASE_SERVICE_ROLE_KEY in Vercel - an anon key cannot approve pending rows.' };
+    // Audit log: every admin moderation decision is recorded.
+    try {
+      const biz = slug ? await DirectoryRepository.getBusinessBySlug(slug) : null;
+      await DirectoryRepository.logModerationDecision({
+        business_id: id,
+        business_slug: slug,
+        business_name: biz?.name,
+        action: status === 'approved' ? 'approved' : status === 'rejected' ? 'rejected' : 'status_changed',
+        reason: `Status changed to ${status} by admin${biz?.moderation_reason ? ` (was flagged: ${biz.moderation_reason})` : ''}`,
+        actor: 'admin',
+      });
+    } catch { /* logging must never block the status change */ }
     revalidatePath('/admin');
     revalidatePath('/admin/listings');
     return { success: true };
@@ -141,6 +154,52 @@ export async function importGeoAction(regionSlug: string | undefined, token?: st
     revalidatePath('/admin');
     revalidatePath('/admin/locations');
     return { success: true, message: `Geographic dataset import complete. Added: ${totalAdded}, Skipped (Already existed): ${totalSkipped}`, added: totalAdded, skipped: totalSkipped };
+  } catch (e: any) {
+    return { success: false, error: 'Server action failed: ' + (e?.message || 'unknown error') };
+  }
+}
+
+// Day 10: listing claims — approving a claim verifies the business (the
+// Verified badge renders only when is_verified is true); rejecting declines.
+export async function reviewClaimAction(
+  claimId: string,
+  decision: 'approved' | 'rejected',
+  token?: string,
+): Promise<ActionResult> {
+  try {
+    const auth = await checkAdmin(token);
+    if (!auth.ok) return { success: false, error: `Admin login required. ${auth.diag}` };
+    const claim = await DirectoryRepository.updateClaimStatus(claimId, decision);
+    if (!claim) return { success: false, error: 'Claim not found.' };
+    try {
+      await DirectoryRepository.logModerationDecision({
+        business_id: claim.business_id,
+        business_name: claim.business_name,
+        action: decision === 'approved' ? 'approved' : 'rejected',
+        reason: `Listing claim ${decision} by admin${decision === 'approved' ? ' — business is now Verified' : ''}`,
+        actor: 'admin',
+      });
+    } catch { /* logging must never block the decision */ }
+    revalidatePath('/admin');
+    return { success: true, message: decision === 'approved' ? 'Claim approved — the listing is now Verified.' : 'Claim rejected.' };
+  } catch (e: any) {
+    return { success: false, error: 'Server action failed: ' + (e?.message || 'unknown error') };
+  }
+}
+
+export async function setBusinessVerifiedAction(
+  businessId: string,
+  verified: boolean,
+  token?: string,
+): Promise<ActionResult> {
+  try {
+    const auth = await checkAdmin(token);
+    if (!auth.ok) return { success: false, error: `Admin login required. ${auth.diag}` };
+    const ok = await DirectoryRepository.setBusinessVerified(businessId, verified);
+    if (!ok) return { success: false, error: 'Business not found.' };
+    revalidatePath('/admin');
+    revalidatePath('/admin/listings');
+    return { success: true };
   } catch (e: any) {
     return { success: false, error: 'Server action failed: ' + (e?.message || 'unknown error') };
   }
