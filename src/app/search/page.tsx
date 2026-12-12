@@ -56,8 +56,9 @@ export async function generateMetadata({ searchParams }: SearchPageProps): Promi
     title,
     description,
     robots: {
-      // Prevent indexing of duplicate filtered query combinations
-      index: !params.q && !params.sort,
+      // Day 8: noindex every filtered search combination (q, category,
+      // country, city, sort, page) — only the bare /search page may index.
+      index: !params.q && !params.category && !params.country && !params.city && !params.sort && !params.page,
       follow: true,
     },
   };
