@@ -6,21 +6,24 @@ export async function GET() {
   // still points at the old vercel.app host, so the sitemap must not trust it.
   const baseUrl = 'https://www.globalbizzhub.com';
 
+  // Plain original sitemap: loc entries only, no priority / changefreq /
+  // lastmod (boss, 4 Dec — those tags belong to the local site only).
+
   const [countries, cities, categories, searchResult, regions] = await Promise.all([
     DirectoryRepository.getCountries(),
     DirectoryRepository.getCities(),
     DirectoryRepository.getCategories(),
     DirectoryRepository.searchBusinesses({ limit: 2000 }),
-    // Day 6: region pages (only regions with at least one city have one).
     DirectoryRepository.getRegions(),
   ]);
 
-  // Plain original sitemap: loc entries only, no priority / changefreq /
-  // lastmod (boss, 4 Dec — those tags belong to the local site only).
   const staticUrls = [
     `${baseUrl}`,
     `${baseUrl}/categories`,
     `${baseUrl}/guides/software-companies-in-lahore`,
+    `${baseUrl}/guides/software-companies-in-karachi`,
+    `${baseUrl}/guides/hospitals-in-lahore`,
+    `${baseUrl}/guides/automotive-companies-in-houston`,
     `${baseUrl}/add-business`,
     `${baseUrl}/about`,
     `${baseUrl}/contact`,
@@ -29,22 +32,21 @@ export async function GET() {
     `${baseUrl}/terms`,
   ];
 
-  // Country URLs
-  const countryUrls = countries.map(c => `${baseUrl}/${c.slug}`);
+  // Country URLs (Day 11: inactive countries are excluded)
+  const countryUrls = countries.filter(c => c.is_active !== false).map(c => `${baseUrl}/${c.slug}`);
 
-  // City URLs
-  const cityUrls = cities.map(city => {
+  // City URLs (Day 11: inactive cities are excluded)
+  const cityUrls = cities.filter(city => city.is_active !== false).map(city => {
     const country = countries.find(c => c.id === city.country_id);
     const countrySlug = country?.slug || 'pakistan';
     return `${baseUrl}/${countrySlug}/${city.slug}`;
   });
 
-  // Region URLs — only regions with at least one city have a page (Day 6).
-  // Regions with no cities (Balochistan, Florida) have no page and no link.
+  // Region URLs (Day 6) — only regions with at least one city
   const regionUrls = regions
-    .filter((region) => cities.some((city) => city.region_id === region.id))
-    .map((region) => {
-      const country = countries.find((c) => c.id === region.country_id);
+    .filter(region => cities.some(city => city.region_id === region.id))
+    .map(region => {
+      const country = countries.find(c => c.id === region.country_id);
       const countrySlug = country?.slug || 'pakistan';
       return `${baseUrl}/${countrySlug}/${region.slug}`;
     });
