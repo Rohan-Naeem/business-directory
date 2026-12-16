@@ -4,7 +4,7 @@ import { DirectoryRepository } from '@/lib/data/repository';
 export async function GET() {
   // Canonical domain, hardcoded: the Vercel NEXT_PUBLIC_SITE_URL variable
   // still points at the old vercel.app host, so the sitemap must not trust it.
-  const baseUrl = 'https://www.globalbizzhub.com';
+  const baseUrl = 'https://globalbizzhub.com';
 
   // Plain original sitemap: loc entries only, no priority / changefreq /
   // lastmod (boss, 4 Dec — those tags belong to the local site only).

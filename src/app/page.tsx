@@ -28,13 +28,13 @@ export const metadata: Metadata = {
   description:
     'Global Bizz Hub — the global business directory and online directory for Pakistan, USA and UK. Find local businesses by city and category, compare listings, and list your business free.',
   alternates: {
-    canonical: 'https://www.globalbizzhub.com',
+    canonical: 'https://globalbizzhub.com',
     // Day 7: the three country pages are this site's regional variants.
     languages: {
-      'x-default': 'https://www.globalbizzhub.com',
-      'en-PK': 'https://www.globalbizzhub.com/pakistan',
-      'en-US': 'https://www.globalbizzhub.com/usa',
-      'en-GB': 'https://www.globalbizzhub.com/uk',
+      'x-default': 'https://globalbizzhub.com',
+      'en-PK': 'https://globalbizzhub.com/pakistan',
+      'en-US': 'https://globalbizzhub.com/usa',
+      'en-GB': 'https://globalbizzhub.com/uk',
     },
   },
   openGraph: {
@@ -60,25 +60,25 @@ export default async function HomePage() {
     '@graph': [
       {
         '@type': 'WebSite',
-        '@id': 'https://www.globalbizzhub.com/#website',
-        url: 'https://www.globalbizzhub.com',
+        '@id': 'https://globalbizzhub.com/#website',
+        url: 'https://globalbizzhub.com',
         name: 'Global Bizz Hub Business Directory',
         description: 'Comprehensive Multi-Country Business Directory for Pakistan, USA, and UK.',
         potentialAction: {
           '@type': 'SearchAction',
           target: {
             '@type': 'EntryPoint',
-            urlTemplate: 'https://www.globalbizzhub.com/search?q={search_term_string}',
+            urlTemplate: 'https://globalbizzhub.com/search?q={search_term_string}',
           },
           'query-input': 'required name=search_term_string',
         },
       },
       {
         '@type': 'Organization',
-        '@id': 'https://www.globalbizzhub.com/#organization',
+        '@id': 'https://globalbizzhub.com/#organization',
         name: 'Global Bizz Hub',
-        url: 'https://www.globalbizzhub.com',
-        logo: 'https://www.globalbizzhub.com/logo.svg',
+        url: 'https://globalbizzhub.com',
+        logo: 'https://globalbizzhub.com/logo.svg',
         sameAs: [],
       },
     ],

@@ -8,7 +8,7 @@ import { PlusCircle, ShieldCheck, CheckCircle2 } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'List Your Business Free | Free Business Listing | Global Bizz Hub',
   description: 'Get a free business listing on Global Bizz Hub. List your business free in Pakistan, USA or UK, reach customers searching for local businesses, and get found online.',
-  alternates: { canonical: 'https://www.globalbizzhub.com/add-business' },
+  alternates: { canonical: 'https://globalbizzhub.com/add-business' },
 };
 
 export default async function AddBusinessPage() {

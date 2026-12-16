@@ -5,6 +5,7 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 export const metadata: Metadata = {
   title: 'Privacy Policy | Global Bizz Hub Directory',
   description: 'Global Bizz Hub privacy policy outlining information collection, usage, and consumer rights.',
+  alternates: { canonical: 'https://globalbizzhub.com/privacy' },
 };
 
 export default function PrivacyPage() {

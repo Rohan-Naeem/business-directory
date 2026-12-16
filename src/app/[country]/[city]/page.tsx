@@ -39,12 +39,12 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
             title: `${region.name} Business Directory, ${country.name} - Find Local Businesses`,
             description: `Find local businesses in ${region.name}, ${country.name}. Browse businesses across the region's cities by category, with contact details and reviews where listed.`,
             alternates: {
-              canonical: `https://www.globalbizzhub.com/${country.slug}/${region.slug}`,
+              canonical: `https://globalbizzhub.com/${country.slug}/${region.slug}`,
             },
             openGraph: {
               title: `${region.name} Business Directory | ${country.name}`,
               description: `Explore businesses in ${region.name}, ${country.name}.`,
-              url: `https://www.globalbizzhub.com/${country.slug}/${region.slug}`,
+              url: `https://globalbizzhub.com/${country.slug}/${region.slug}`,
             },
           };
         }
@@ -57,12 +57,12 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
     title: `${city.name} Business Directory, ${country.name} - Find Local Businesses`,
     description: `Find local businesses in ${city.name}, ${country.name}. Browse ${city.name} businesses by category, from software companies to hospitals and restaurants, with contact details and reviews where listed.`,
     alternates: {
-      canonical: `https://www.globalbizzhub.com/${country.slug}/${city.slug}`,
+      canonical: `https://globalbizzhub.com/${country.slug}/${city.slug}`,
     },
     openGraph: {
       title: `${city.name} Business Directory | ${country.name}`,
       description: `Explore businesses in ${city.name}, ${country.name}.`,
-      url: `https://www.globalbizzhub.com/${country.slug}/${city.slug}`,
+      url: `https://globalbizzhub.com/${country.slug}/${city.slug}`,
     },
   };
 }
@@ -155,19 +155,19 @@ export default async function CityDirectoryPage({ params }: CityPageProps) {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://www.globalbizzhub.com',
+        item: 'https://globalbizzhub.com',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: country.name,
-        item: `https://www.globalbizzhub.com/${country.slug}`,
+        item: `https://globalbizzhub.com/${country.slug}`,
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: `${city.name} Directory`,
-        item: `https://www.globalbizzhub.com/${country.slug}/${city.slug}`,
+        item: `https://globalbizzhub.com/${country.slug}/${city.slug}`,
       },
     ],
   };

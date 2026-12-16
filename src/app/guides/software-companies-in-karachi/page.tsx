@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 
-const GUIDE_URL = 'https://www.globalbizzhub.com/guides/software-companies-in-karachi';
+const GUIDE_URL = 'https://globalbizzhub.com/guides/software-companies-in-karachi';
 
 export const metadata: Metadata = {
   title: 'Software Companies in Karachi | Software Houses',
@@ -90,7 +90,7 @@ export default function SoftwareCompaniesInKarachiGuide() {
       '@type': 'ListItem',
       position: i + 1,
       name: c.name,
-      url: `https://www.globalbizzhub.com/business/${c.slug}`,
+      url: `https://globalbizzhub.com/business/${c.slug}`,
     })),
   };
 

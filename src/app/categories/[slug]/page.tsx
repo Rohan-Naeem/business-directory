@@ -120,12 +120,12 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
       override?.description ??
       `Find ${category.name.toLowerCase()} businesses in Pakistan, USA and UK. Browse by city, compare listings, and list your business free. ${category.description}`,
     alternates: {
-      canonical: `https://www.globalbizzhub.com/categories/${category.slug}`,
+      canonical: `https://globalbizzhub.com/categories/${category.slug}`,
     },
     openGraph: {
       title: override?.title ?? `${category.name} Directory | Global Bizz Hub`,
       description: override?.description ?? category.description,
-      url: `https://www.globalbizzhub.com/categories/${category.slug}`,
+      url: `https://globalbizzhub.com/categories/${category.slug}`,
     },
   };
 }
@@ -152,19 +152,19 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://www.globalbizzhub.com',
+        item: 'https://globalbizzhub.com',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Categories',
-        item: 'https://www.globalbizzhub.com/categories',
+        item: 'https://globalbizzhub.com/categories',
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: `${category.name} Directory`,
-        item: `https://www.globalbizzhub.com/categories/${category.slug}`,
+        item: `https://globalbizzhub.com/categories/${category.slug}`,
       },
     ],
   };

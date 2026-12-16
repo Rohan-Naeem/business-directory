@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   description: 'Global Bizz Hub — the global business directory and online directory for Pakistan, USA and UK. Find local businesses by city and category, compare listings, and list your business free.',
   // Canonical domain, hardcoded: the Vercel NEXT_PUBLIC_SITE_URL variable
   // still points at the old vercel.app host.
-  metadataBase: new URL('https://www.globalbizzhub.com'),
+  metadataBase: new URL('https://globalbizzhub.com'),
   // Day 7: no meta keywords tag — Google ignores it and it only leaks
   // target terms to competitors.
   authors: [{ name: 'Global Bizz Hub' }],
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://www.globalbizzhub.com',
+    url: 'https://globalbizzhub.com',
     siteName: 'Global Bizz Hub',
     title: 'Global Bizz Hub | Free Business Directory for Pakistan, USA & UK',
     description: 'The global business directory and online directory for Pakistan, USA and UK — find local businesses and list yours free.',

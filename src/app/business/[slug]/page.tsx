@@ -28,12 +28,12 @@ export async function generateMetadata({ params }: BusinessPageProps): Promise<M
     title: `${business.name} - ${business.category?.name} in ${business.city?.name || 'Local City'}, ${business.country?.name}`,
     description: business.short_description || `${business.name} is a ${business.category?.name.toLowerCase()} business in ${locationStr}. See contact details, reviews and location on Global Bizz Hub.`,
     alternates: {
-      canonical: `https://www.globalbizzhub.com/business/${business.slug}`,
+      canonical: `https://globalbizzhub.com/business/${business.slug}`,
     },
     openGraph: {
       title: `${business.name} | Global Bizz Hub Directory`,
       description: business.short_description || business.description,
-      url: `https://www.globalbizzhub.com/business/${business.slug}`,
+      url: `https://globalbizzhub.com/business/${business.slug}`,
       images: business.cover_image_url ? [{ url: business.cover_image_url }] : undefined,
     },
   };
@@ -56,10 +56,10 @@ export default async function BusinessProfilePage({ params }: BusinessPageProps)
   const localBusinessJsonLd: Record<string, any> = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    '@id': `https://www.globalbizzhub.com/business/${business.slug}#localbusiness`,
+    '@id': `https://globalbizzhub.com/business/${business.slug}#localbusiness`,
     name: business.name,
     description: business.short_description || business.description,
-    url: `https://www.globalbizzhub.com/business/${business.slug}`,
+    url: `https://globalbizzhub.com/business/${business.slug}`,
     telephone: business.phone,
     email: business.email,
     image: business.cover_image_url,
@@ -86,15 +86,15 @@ export default async function BusinessProfilePage({ params }: BusinessPageProps)
 
   // Schema.org BreadcrumbList JSON-LD (Day 7)
   const breadcrumbItems: { '@type': string; position: number; name: string; item: string }[] = [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.globalbizzhub.com' },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://globalbizzhub.com' },
   ];
   if (business.country) {
-    breadcrumbItems.push({ '@type': 'ListItem', position: breadcrumbItems.length + 1, name: business.country.name, item: `https://www.globalbizzhub.com/${business.country.slug}` });
+    breadcrumbItems.push({ '@type': 'ListItem', position: breadcrumbItems.length + 1, name: business.country.name, item: `https://globalbizzhub.com/${business.country.slug}` });
   }
   if (business.country && business.city) {
-    breadcrumbItems.push({ '@type': 'ListItem', position: breadcrumbItems.length + 1, name: business.city.name, item: `https://www.globalbizzhub.com/${business.country.slug}/${business.city.slug}` });
+    breadcrumbItems.push({ '@type': 'ListItem', position: breadcrumbItems.length + 1, name: business.city.name, item: `https://globalbizzhub.com/${business.country.slug}/${business.city.slug}` });
   }
-  breadcrumbItems.push({ '@type': 'ListItem', position: breadcrumbItems.length + 1, name: business.name, item: `https://www.globalbizzhub.com/business/${business.slug}` });
+  breadcrumbItems.push({ '@type': 'ListItem', position: breadcrumbItems.length + 1, name: business.name, item: `https://globalbizzhub.com/business/${business.slug}` });
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',

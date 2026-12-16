@@ -9,7 +9,7 @@ import { ArrowRight, Layers } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'All Business Categories & Industry Sectors',
   description: 'Browse commercial directories by sector: IT, healthcare, banking, legal, construction, restaurants, and professional services across Pakistan, USA, and UK.',
-  alternates: { canonical: 'https://www.globalbizzhub.com/categories' },
+  alternates: { canonical: 'https://globalbizzhub.com/categories' },
 };
 
 export const revalidate = 60;

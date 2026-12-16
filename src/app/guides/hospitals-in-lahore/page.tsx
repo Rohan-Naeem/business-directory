@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 
-const GUIDE_URL = 'https://www.globalbizzhub.com/guides/hospitals-in-lahore';
+const GUIDE_URL = 'https://globalbizzhub.com/guides/hospitals-in-lahore';
 
 export const metadata: Metadata = {
   title: 'Hospitals in Lahore | Cancer, General & Teaching Hospitals',
@@ -90,7 +90,7 @@ export default function HospitalsInLahoreGuide() {
       '@type': 'ListItem',
       position: i + 1,
       name: c.name,
-      url: `https://www.globalbizzhub.com/business/${c.slug}`,
+      url: `https://globalbizzhub.com/business/${c.slug}`,
     })),
   };
 

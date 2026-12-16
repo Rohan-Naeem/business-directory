@@ -6,7 +6,7 @@ import { ShieldCheck, CheckCircle2, AlertTriangle, FileText } from 'lucide-react
 export const metadata: Metadata = {
   title: 'Listing Submission & Moderation Guidelines | Global Bizz Hub',
   description: 'Guidelines and quality standards for submitting and verifying commercial listings on Global Bizz Hub directory.',
-  alternates: { canonical: 'https://www.globalbizzhub.com/guidelines' },
+  alternates: { canonical: 'https://globalbizzhub.com/guidelines' },
 };
 
 export default function GuidelinesPage() {

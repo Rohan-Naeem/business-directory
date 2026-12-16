@@ -56,14 +56,14 @@ export async function generateMetadata({ params }: CountryPageProps): Promise<Me
       override?.description ??
       `Find local businesses in ${country.name} — free business directory. Search by city and category, see contact details, and list your business free.`,
     alternates: {
-      canonical: `https://www.globalbizzhub.com/${country.slug}`,
+      canonical: `https://globalbizzhub.com/${country.slug}`,
     },
     openGraph: {
       title: override ? `${override.title} | Global Bizz Hub` : `${country.name} Business Directory | Global Bizz Hub`,
       description:
         override?.description ??
         `Find local businesses in ${country.name} — free business directory. Search by city and category, see contact details, and list your business free.`,
-      url: `https://www.globalbizzhub.com/${country.slug}`,
+      url: `https://globalbizzhub.com/${country.slug}`,
     },
   };
 }

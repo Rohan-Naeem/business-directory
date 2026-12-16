@@ -6,7 +6,7 @@ import { ShieldCheck, Globe2, Building2, Users, CheckCircle2 } from 'lucide-reac
 export const metadata: Metadata = {
   title: 'About Global Bizz Hub - Our Mission & How Listings Are Checked',
   description: 'Learn about the mission, geographic scope, and listing checks behind the Global Bizz Hub multi-country directory.',
-  alternates: { canonical: 'https://www.globalbizzhub.com/about' },
+  alternates: { canonical: 'https://globalbizzhub.com/about' },
 };
 
 export default function AboutPage() {

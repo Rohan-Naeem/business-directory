@@ -5,7 +5,7 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 export const metadata: Metadata = {
   title: 'Terms & Conditions | Global Bizz Hub Directory',
   description: 'Terms and conditions governing the use of the Global Bizz Hub multi-country business directory.',
-  alternates: { canonical: 'https://www.globalbizzhub.com/terms' },
+  alternates: { canonical: 'https://globalbizzhub.com/terms' },
 };
 
 export default function TermsPage() {

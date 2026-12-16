@@ -41,19 +41,19 @@ export const RegionDirectoryPage: React.FC<RegionDirectoryPageProps> = ({
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://www.globalbizzhub.com',
+        item: 'https://globalbizzhub.com',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: country.name,
-        item: `https://www.globalbizzhub.com/${country.slug}`,
+        item: `https://globalbizzhub.com/${country.slug}`,
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: `${region.name} Directory`,
-        item: `https://www.globalbizzhub.com/${country.slug}/${region.slug}`,
+        item: `https://globalbizzhub.com/${country.slug}/${region.slug}`,
       },
     ],
   };
