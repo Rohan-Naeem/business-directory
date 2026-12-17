@@ -51,12 +51,21 @@ export async function generateMetadata({ params }: CountryPageProps): Promise<Me
   const override = COUNTRY_META_OVERRIDES[country.slug];
 
   return {
+    // Day 11: an inactive country page stays reachable but is noindexed.
+    ...(country.is_active === false ? { robots: { index: false, follow: true } } : {}),
     title: override?.title ?? `${country.name} Business Directory | Free Business Listing`,
     description:
       override?.description ??
       `Find local businesses in ${country.name} — free business directory. Search by city and category, see contact details, and list your business free.`,
     alternates: {
       canonical: `https://globalbizzhub.com/${country.slug}`,
+      // Day 7: the three country pages are regional variants of each other.
+      languages: {
+        'x-default': 'https://globalbizzhub.com',
+        'en-PK': 'https://globalbizzhub.com/pakistan',
+        'en-US': 'https://globalbizzhub.com/usa',
+        'en-GB': 'https://globalbizzhub.com/uk',
+      },
     },
     openGraph: {
       title: override ? `${override.title} | Global Bizz Hub` : `${country.name} Business Directory | Global Bizz Hub`,
@@ -85,8 +94,32 @@ export default async function CountryDirectoryPage({ params }: CountryPageProps)
   const popularCities = cities.filter(c => c.is_popular);
   const override = COUNTRY_META_OVERRIDES[country.slug];
 
+  // Schema.org BreadcrumbList JSON-LD (Day 7)
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://globalbizzhub.com',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: `${country.name} Directory`,
+        item: `https://globalbizzhub.com/${country.slug}`,
+      },
+    ],
+  };
+
   return (
     <div className="bg-[#F7F9FC] min-h-screen py-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Breadcrumbs */}
