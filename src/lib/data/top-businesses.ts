@@ -14227,8 +14227,8 @@ export const TOP_BUSINESSES: Business[] = [
     "id": "biz-top-0619",
     "name": "Amazon Seattle Office",
     "slug": "amazon-seattle-office-seattle",
-    "short_description": "Amazon office in Seattle.",
-    "description": "Amazon is headquartered in Seattle, Washington.",
+    "short_description": "Amazon's Seattle headquarters office — location and official website details on Global Bizz Hub.",
+    "description": "The Amazon Seattle headquarters is the company's main office in Seattle, Washington. This Global Bizz Hub listing for the Amazon main office Seattle location includes the office city, postcode area and official website.",
     "category_id": "cat-it",
     "country_id": "cnt-us",
     "region_id": "reg-us-wa",
@@ -14244,7 +14244,7 @@ export const TOP_BUSINESSES: Business[] = [
     "rating": 0,
     "review_count": 0,
     "created_at": "2026-11-01T00:00:00Z",
-    "updated_at": "2026-11-01T00:00:00Z"
+    "updated_at": "2026-12-18T00:00:00Z"
   },
   {
     "id": "biz-top-0620",
