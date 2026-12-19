@@ -12157,8 +12157,8 @@ export const TOP_BUSINESSES: Business[] = [
     "id": "biz-top-0529",
     "name": "Ascension Seton Medical Center Austin",
     "slug": "ascension-seton-medical-center-austin-austin",
-    "short_description": "Hospital in Austin.",
-    "description": "Ascension Seton Medical Center Austin provides hospital care in Austin, Texas.",
+    "short_description": "Ascension Seton Medical Center Austin — hospital listing in Austin, Texas on Global Bizz Hub.",
+    "description": "Ascension Seton Medical Center Austin is a Seton hospital Austin location providing hospital care in Austin, Texas. This Global Bizz Hub listing includes the hospital city and postcode area.",
     "category_id": "cat-healthcare",
     "country_id": "cnt-us",
     "region_id": "reg-us-tx",
@@ -12174,7 +12174,7 @@ export const TOP_BUSINESSES: Business[] = [
     "rating": 0,
     "review_count": 0,
     "created_at": "2026-11-01T00:00:00Z",
-    "updated_at": "2026-11-01T00:00:00Z"
+    "updated_at": "2026-12-19T00:00:00Z"
   },
   {
     "id": "biz-top-0530",
